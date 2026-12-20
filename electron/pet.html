@@ -1,0 +1,65 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Studyspace Pet</title>
+  <link rel="stylesheet" href="pet.css">
+</head>
+<body>
+  <div class="floating-shell" id="floatingShell">
+    <section class="pet-popup" id="petPopup" aria-live="polite" hidden>
+      <div class="popup-heading">
+        <div><small id="popupKicker">MOCHI</small><b id="popupTitle">Study session</b></div>
+        <button class="popup-close" id="popupClose" type="button" aria-label="Close popup">×</button>
+      </div>
+      <div id="studyStart" class="popup-view" hidden>
+        <label>Subject<input id="studySubject" list="petSubjects" placeholder="e.g. Physics" autocomplete="off"></label>
+        <datalist id="petSubjects"></datalist>
+        <label>Topic<input id="studyTopic" placeholder="e.g. Motion" autocomplete="off"></label>
+        <button class="popup-primary" id="startTimer" type="button">Start timer <span>▶</span></button>
+      </div>
+      <div id="studyTimer" class="popup-view" hidden>
+        <div class="pet-timer-display"><strong id="timerValue">00:00:00</strong><span id="timerStatus">STUDYING</span></div>
+        <div class="pet-timer-labels"><b id="timerSubject">Study</b><small id="timerTopic">Session in progress</small></div>
+        <div class="pet-timer-actions"><button class="popup-secondary" id="toggleTimer" type="button">Ⅱ Pause</button><button class="popup-stop" id="stopTimer" type="button">■ Stop</button></div>
+      </div>
+      <div id="studyFinish" class="popup-view" hidden>
+        <p class="finish-prompt">What did you cover?</p>
+        <textarea id="finishSummary" placeholder="Topics and a short summary…"></textarea>
+        <button class="popup-primary" id="saveSession" type="button">Save session <span>✓</span></button>
+      </div>
+      <div id="noteView" class="popup-view" hidden>
+        <label>Title<input id="noteTitle" placeholder="Quick note title" autocomplete="off"></label>
+        <label>Subject<input id="noteSubject" list="petSubjects" placeholder="Optional" autocomplete="off"></label>
+        <label>Note<textarea id="noteBody" placeholder="Write a quick note…"></textarea></label>
+        <button class="popup-primary" id="saveNote" type="button">Save note <span>✓</span></button>
+      </div>
+    </section>
+    <div class="wrap" id="petWrap">
+      <div class="thought"><span>✦</span> ready to learn?</div>
+      <button class="mascot" title="Click to open Studyspace · drag Mochi to move" data-command="open" aria-label="Open Studyspace; drag Mochi to move">
+        <span class="sparkle sparkle-one">✦</span>
+        <span class="sparkle sparkle-two">✧</span>
+        <span class="cap"><i></i></span>
+        <span class="head">
+          <span class="eyes"><i></i><i></i></span>
+          <span class="cheeks"><i></i><i></i></span>
+          <span class="smile"></span>
+        </span>
+        <span class="body">
+          <span class="book"><i></i><b>ABC</b><i></i></span>
+          <span class="arm arm-left"></span><span class="arm arm-right"></span>
+        </span>
+        <span class="feet"><i></i><i></i></span>
+      </button>
+      <div class="petname">Mochi <span>study buddy</span></div>
+      <div class="actions">
+        <button title="Study timer" aria-label="Study timer" data-command="study"><span>▶</span> Study</button>
+        <button title="Quick note" aria-label="Quick note" data-command="note"><span>✎</span> Note</button>
+      </div>
+    </div>
+  </div>
+  <script src="pet.js"></script>
+</body>
+</html>
